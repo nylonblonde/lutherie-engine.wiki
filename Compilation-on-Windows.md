@@ -41,3 +41,19 @@ Type ```git clone https://github.com/glfw/glfw.git```
 - Type ```cd glfw\build``` to navigate to the newly created build directory in the repository.
 - Type ```cmake ..``` to create the build files.
 - Type ```cmake --build . --target INSTALL --config Release``` to build and install.
+
+GLFW should now be installed in C:\Program Files(x86)\GLFW.
+
+## Install Lutherie Engine
+Open a new VS Command Terminal as administrator, navigate once again to your user profile directory using ```cd %UserProfile%```.
+
+### Clone git repository
+Type ```git clone https://github.com/nylonblonde/lutherie-engine```
+
+### Build Lutherie Engine
+- Type ```mkdir lutherie-engine\build```
+- Type ```cd lutherie-engine\build```
+- Type ```cmake ..```
+- Type ```cmake --build .```
+
+Lutherie Engine can now be launched from ```lutherie.exe```
