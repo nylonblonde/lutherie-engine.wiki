@@ -53,9 +53,11 @@ Open a new VS Command Terminal as administrator, navigate once again to your use
 Type ```git clone https://github.com/nylonblonde/lutherie-engine```
 
 ### Build Lutherie Engine
+We're going to use NMake to build things so that we don't have to mess around with the way VS studio wants to handle build directories for various release types.
+
 - Type ```mkdir lutherie-engine\build```
 - Type ```cd lutherie-engine\build```
-- Type ```cmake ..```
-- Type ```cmake --build .```
+- Type ```cmake -G"NMake Makefiles" -DCMAKE_WINDOWS_EXPORT_ALL_SYMBOLS=true -DLUA_LIBRARIES:STRING=lua51 -DLUA_LIBRARY_DIRS:PATH="%ProgramFiles%\luajit" -DLUA_INCLUDE_DIRS:PATH="%ProgramFiles%\luajit\include" -DGLFW_LIBRARIES:STRING=glfw3 -DGLFW_LIBRARY_DIRS:PATH="C:\Program Files (x86)\GLFW\lib" -DGLFW_INCLUDE_DIRS:PATH="C:\Program Files (x86)\GLFW\include" ..```, this is a fairly long command but it is important as we have to tell cmake where everything in installed and what it is all called. Don't forget the trailing ".."
+- Type ```nmake```
 
 Lutherie Engine can now be launched from ```lutherie.exe```
