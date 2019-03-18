@@ -28,7 +28,7 @@ Type ```cd luajit-2.0\src``` to get into the src directory of the repository. Fr
 - Type ```copy lua51.dll "%ProgramFiles%\luajit"``` to copy the built library to our newly created folder. 
 - Type ```copy jit\* "%ProgramFiles%\luajit\lua\jit"``` to copy the contents of the luajit-2.0\src\jit directory to the installation directory.
 - Type ```mkdir "%ProgramFiles%\luajit\include"``` to create an include directory.
-- Type ```copy "%UserProfile%\luajit-2.0\src\*.h" "%ProgramFiles%\luajit\include"``` to copy all header files into the include directory.
+- Type ```copy "%UserProfile%\luajit-2.0\src\*.h*" "%ProgramFiles%\luajit\include"``` to copy all header files into the include directory.
 
 Press the Windows key and then type "environment variables", and click on the control panel option that comes up. Open the environment variables settings, and then add ```%ProgramFiles%\luajit``` to your system Path variable. 
 
