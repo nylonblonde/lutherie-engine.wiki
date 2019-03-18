@@ -3,13 +3,13 @@ This article contains detailed instructions to compile on Windows, including com
 ## Install git
 If you do not have git installed, get the latest Windows installer from their [download page](http://luajit.org/download.html).
 
-## Installing cmake
-Lutherie Engine uses cmake to generate build files, and requires at least version 3.13. Thankfully, cmake distributes a simple to use installer, which can be downloaded from [https://cmake.org/download/](https://cmake.org/download/). Download and install the latest installer from their page.
-
 ## Install Visual Studio 2017
 If you do not have Visual Studio 2017 installed, get the installer from Microsoft [here](https://visualstudio.microsoft.com/downloads/). When prompted, download and install the latest Windows SDK from the installer, and ensure .NET Framework 4.0 is installed as well.
 
-## Instal Vulkan
+## Installing cmake
+Lutherie Engine uses cmake to generate build files, and requires at least version 3.13. Thankfully, cmake distributes a simple to use installer, which can be downloaded from [https://cmake.org/download/](https://cmake.org/download/). Download and install the latest installer from their page.
+
+## Install Vulkan
 Download and install the latest SDKs and runtime environments from [https://vulkan.lunarg.com/sdk/home](https://vulkan.lunarg.com/sdk/home).
 
 Press the Windows key and then type "environment variables", and click on the control panel option that comes up. Open the environment variables settings, and then add ```VULKAN_SDK``` as a user variable, with the path to the VulkanSDK install directory (usually ```C:\VulkanSDK\1.1.101.0```, adjusted for whatever version is current).
@@ -27,6 +27,8 @@ Type ```cd luajit-2.0\src``` to get into the src directory of the repository. Fr
 - Type ```copy luajit.exe "%ProgramFiles%\luajit"``` to copy the built executable to the top of our newly created installation directory. 
 - Type ```copy lua51.dll "%ProgramFiles%\luajit"``` to copy the built library to our newly created folder. 
 - Type ```copy jit\* "%ProgramFiles%\luajit\lua\jit"``` to copy the contents of the luajit-2.0\src\jit directory to the installation directory.
+- Type ```mkdir "%ProgramFiles%\luajit\include"``` to create an include directory.
+- Type ```copy "%UserProfile%\luajit-2.0\src\*.h" "%ProgramFiles%\luajit\include"``` to copy all header files into the include directory.
 
 Press the Windows key and then type "environment variables", and click on the control panel option that comes up. Open the environment variables settings, and then add ```%ProgramFiles%\luajit``` to your system Path variable. 
 
