@@ -1,4 +1,4 @@
-This article contains detailed instructions to compile on Windows, including compiling and installing each dependency. These are instructions that rely on native tools, but there are likely other methods using tools like cygwin or 
+This article contains detailed instructions to compile on Windows, including compiling and installing each dependency, just because each dependency seems to present their own challenges and their own installation instructions may be out of date or incomplete. These are instructions that rely on native tools, but there are likely other methods using tools like cygwin or mingw.
 
 ## Install git
 If you do not have git installed, get the latest Windows installer from their [download page](http://luajit.org/download.html).
@@ -9,8 +9,13 @@ Lutherie Engine uses cmake to generate build files, and requires at least versio
 ## Install Visual Studio 2017
 If you do not have Visual Studio 2017 installed, get the installer from Microsoft [here](https://visualstudio.microsoft.com/downloads/). When prompted, download and install the latest Windows SDK from the installer, and ensure .NET Framework 4.0 is installed as well.
 
+## Instal Vulkan
+Download and install the latest SDKs and runtime environments from [https://vulkan.lunarg.com/sdk/home](https://vulkan.lunarg.com/sdk/home).
+
+Press the Windows key and then type "environment variables", and click on the control panel option that comes up. Open the environment variables settings, and then add ```VULKAN_SDK``` as a user variable, with the path to the VulkanSDK install directory (usually ```C:\VulkanSDK\1.1.101.0```, adjusted for whatever version is current).
+
 ## Install LuaJIT
-Open up a VS Tools command prompt (Windows Key, then type Command Prompt, right click Developer Command Prompt for VS 2017, open as administrator), and cd into your user directory by typing ```cd %UserProfile%``` into the console.
+Open up a VS Tools command prompt (Windows Key, then type Command Prompt, right click Developer Command Prompt for VS 2017, run as administrator), and cd into your user directory by typing ```cd %UserProfile%``` into the console.
 ### Clone the git repository
 Type ```git clone http://luajit.org/git/luajit-2.0.git``` into the console.
 
@@ -18,10 +23,21 @@ Type ```git clone http://luajit.org/git/luajit-2.0.git``` into the console.
 Type ```cd luajit-2.0\src``` to get into the src directory of the repository. From here you can just type ```msvcbuild```, which will build the executable and the library into the same directory.
 
 ### Install LuaJIT
-Type ```mkdir %ProgramFiles%\luajit``` to make a new directory where the installation files can go.
-Type ```copy luajit.exe %ProgramFiles%\luajit``` to copy the built executable to our newly created folder. 
-Type ```copy lua51.dll %ProgramFiles%\luajit``` to copy the built library to our newly created folder. 
-Type ```mkdir %ProgramFiles%\luajit\lua``` then ```mkdir %ProgramFiles%\luajit\lua\jit``` to match the directory tree of the build files. 
-Type ```copy jit\* %ProgramFiles%\luajit\lua\jit``` to copy the contents of the luajit-2.0\src\jit directory to the installation directory.
+- Type ```mkdir "%ProgramFiles%\luajit\lua\jit"``` to make a new directory which matches the directory tree of the build files.
+- Type ```copy luajit.exe "%ProgramFiles%\luajit"``` to copy the built executable to the top of our newly created installation directory. 
+- Type ```copy lua51.dll "%ProgramFiles%\luajit"``` to copy the built library to our newly created folder. 
+- Type ```copy jit\* "%ProgramFiles%\luajit\lua\jit"``` to copy the contents of the luajit-2.0\src\jit directory to the installation directory.
 
-Press the Windows key and then type "environment variables", and click on the control panel option that comes up. Open the environment variables settings, and then add ```%ProgramFiles%\luajit``` to your Path variable. You should now be able to run luajit just as a ```luajit``` command from any new command terminal.
+Press the Windows key and then type "environment variables", and click on the control panel option that comes up. Open the environment variables settings, and then add ```%ProgramFiles%\luajit``` to your system Path variable. 
+
+## Installing GLFW
+Open a new VS Command Terminal as administrator, navigate once again to your user profile directory using ```cd %UserProfile%```.
+
+### Clone git repository
+Type ```git clone https://github.com/glfw/glfw.git```
+
+### Build and Install GLFW
+- Type ```mkdir glfw\build```
+- Type ```cd glfw\build``` to navigate to the newly created build directory in the repository.
+- Type ```cmake ..``` to create the build files.
+- Type ```cmake --build . --target INSTALL --config Release``` to build and install.
